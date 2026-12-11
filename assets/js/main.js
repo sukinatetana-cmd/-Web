@@ -11,7 +11,7 @@ const headerHTML = `
       <a href="index.html#approach">Про підхід</a>
       <a href="contacts.html">Контакти</a>
     </nav>
-    <a class="header__phone" href="tel:+380632805829">Зателефонувати (+380 63 280 58 29)</a>
+    <a class="header__phone" href="tel:+380632805829">Зателефонувати +380 63 280 58 29</a>
     <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>`;
@@ -26,7 +26,7 @@ const footerHTML = `
     </div>
     <div class="footer__case">
       <span>Головний кейс:</span>
-      <a href="https://aura.cx.ua" target="_blank" rel="noopener noreferrer">Створений сайт: aura.cx.ua ↗</a>
+      <a href="http://cx.ua" target="_blank" rel="noopener noreferrer">Створений сайт: cx.ua ↗</a>
     </div>
   </div>
 </footer>`;
@@ -73,6 +73,27 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 const form = document.getElementById('contact-form');
 if (form) {
   form.addEventListener('submit', event => {
-    event.preventEvent();
+    event.preventDefault();
+    const status = document.getElementById('form-status');
+    if (status) {
+      status.textContent = 'Дякую! Для швидкого зв’язку телефонуйте: +380 63 280 58 29.';
+    }
+  });
+}
+
+const visual = document.getElementById('hero-visual');
+if (visual && window.matchMedia('(pointer: fine)').matches) {
+  const layers = visual.querySelectorAll('[data-depth]');
+  visual.addEventListener('mousemove', event => {
+    const rect = visual.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    layers.forEach(layer => {
+      const depth = Number(layer.dataset.depth);
+      layer.style.translate = `${x * depth}px ${y * depth}px`;
+    });
+  });
+  visual.addEventListener('mouseleave', () => {
+    layers.forEach(layer => { layer.style.translate = '0 0'; });
   });
 }
