@@ -320,7 +320,18 @@ export default function App() {
 
         <section className="case section" id="case" aria-labelledby="case-title">
           <article className="case-panel reveal">
-            <div className="case-visual"><div className="orb orb-a" /><div className="orb orb-b" /><div className="case-wordmark">AURA</div><span className="case-tag">Luxury Cleaning / 2026</span></div>
+            <div className="case-visual" aria-label="Сучасна мінімалістична візуалізація інтер’єру">
+              <div className="aura-interior" aria-hidden="true">
+                <div className="aura-room">
+                  <div className="aura-window"><span /></div>
+                  <div className="aura-wall-art" />
+                  <div className="aura-sofa"><i /><i /></div>
+                  <div className="aura-table"><span /><b /></div>
+                  <div className="aura-lamp"><i /><b /></div>
+                </div>
+              </div>
+              <span className="case-tag">Luxury Cleaning / 2026</span>
+            </div>
             <div className="case-copy">
               <p className="eyebrow"><span>03</span> Featured Case / Aura Luxury</p>
               <h2 id="case-title">Aura Luxury Cleaning</h2>

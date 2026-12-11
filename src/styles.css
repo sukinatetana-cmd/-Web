@@ -191,11 +191,26 @@ button, input, select { font: inherit; }
 .case { padding-bottom: 140px; }
 .case-panel { min-height: 590px; display: grid; grid-template-columns: 58% 42%; border: 1px solid var(--line); background: var(--panel); }
 .case-visual { position: relative; overflow: hidden; background: #0c0e0e; }
-.case-visual::before { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(201,169,106,.18); transform: rotate(-8deg) skew(-5deg); }
-.orb { position: absolute; border-radius: 50%; filter: none; }
-.orb-a { width: 250px; height: 250px; left: calc(50% - 125px); top: 130px; border: 1px solid rgba(201,169,106,.38); background: #1a1b1c; box-shadow: none; }
-.orb-b { width: 105px; height: 105px; right: 80px; bottom: 70px; background: #171719; box-shadow: none; }
-.case-wordmark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #F1EDE3; font-family: var(--display); font-size: clamp(70px, 9vw, 120px); letter-spacing: .12em; text-shadow: none; }
+.aura-interior { position: absolute; inset: 0; display: grid; place-items: center; perspective: 900px; background: radial-gradient(circle at 62% 28%, rgba(201,169,106,.11), transparent 26%), linear-gradient(145deg, #17191a 0%, #0c0e0e 70%); }
+.aura-room { position: relative; width: 78%; height: 68%; transform: rotateX(2deg) rotateY(-8deg); transform-style: preserve-3d; border: 1px solid rgba(201,169,106,.22); background: linear-gradient(145deg, #252826 0 62%, #171918 62% 100%); box-shadow: 28px 34px 55px rgba(0,0,0,.34); }
+.aura-room::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -24%; height: 24%; transform-origin: top; transform: rotateX(72deg); background: repeating-linear-gradient(90deg, rgba(201,169,106,.05) 0 1px, transparent 1px 54px), linear-gradient(90deg, #171918, #242724); border: 1px solid rgba(201,169,106,.12); }
+.aura-window { position: absolute; left: 9%; top: 13%; width: 34%; height: 43%; border: 8px solid #111312; background: linear-gradient(145deg, rgba(112,207,200,.16), rgba(201,169,106,.08)), #1b2020; box-shadow: inset 0 0 28px rgba(112,207,200,.08); }
+.aura-window::before, .aura-window::after { content: ""; position: absolute; background: #111312; }
+.aura-window::before { left: 50%; top: 0; width: 3px; height: 100%; }
+.aura-window::after { left: 0; top: 52%; width: 100%; height: 3px; }
+.aura-window span { position: absolute; right: 12%; bottom: 10%; width: 34%; height: 4%; background: rgba(201,169,106,.42); box-shadow: 0 -18px 22px rgba(201,169,106,.08); }
+.aura-wall-art { position: absolute; right: 10%; top: 14%; width: 22%; height: 31%; border: 4px solid #111312; background: linear-gradient(135deg, transparent 49%, rgba(201,169,106,.28) 50%, transparent 51%), linear-gradient(45deg, #2a2d2b, #151717); }
+.aura-sofa { position: absolute; left: 13%; bottom: 10%; width: 58%; height: 27%; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #4a4d49, #30332f); box-shadow: 8px 12px 18px rgba(0,0,0,.28); }
+.aura-sofa::before { content: ""; position: absolute; left: -8%; bottom: -14%; width: 116%; height: 46%; border-radius: 5px 5px 10px 10px; background: #383b37; }
+.aura-sofa i { position: absolute; z-index: 2; top: 8%; width: 42%; height: 48%; border: 1px solid rgba(247,248,250,.08); background: linear-gradient(145deg, #555955, #3a3d39); }
+.aura-sofa i:first-child { left: 6%; }
+.aura-sofa i:last-child { right: 6%; }
+.aura-table { position: absolute; z-index: 3; right: 7%; bottom: 4%; width: 27%; height: 18%; border-radius: 50%; transform: rotateX(58deg); background: #1d201f; box-shadow: 0 12px 14px rgba(0,0,0,.32); }
+.aura-table span { position: absolute; left: 48%; bottom: -42px; width: 4px; height: 46px; background: #77715f; }
+.aura-table b { position: absolute; left: 16%; top: 34%; width: 18%; height: 18%; border-radius: 50%; background: rgba(201,169,106,.5); box-shadow: 30px 2px 0 -3px rgba(112,207,200,.18); }
+.aura-lamp { position: absolute; right: 5%; bottom: 29%; width: 8%; height: 38%; }
+.aura-lamp i { position: absolute; left: 44%; bottom: 0; width: 3px; height: 76%; background: #77715f; }
+.aura-lamp b { position: absolute; left: 0; top: 0; width: 100%; height: 19%; clip-path: polygon(20% 0,80% 0,100% 100%,0 100%); background: #d1c39f; box-shadow: 0 12px 25px rgba(201,169,106,.12); }
 .case-tag { position: absolute; left: 28px; bottom: 24px; color: var(--gold); font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
 .case-copy { display: flex; flex-direction: column; justify-content: center; padding: 56px; }
 .case-copy h2 { margin: 0 0 24px; font-family: var(--display); font-size: clamp(42px, 5vw, 64px); line-height: 1; letter-spacing: -.04em; }
@@ -283,18 +298,19 @@ button, input, select { font: inherit; }
 @media (max-width: 680px) {
   .section, .hero-inner { width: calc(100% - 32px); }
   .brand-name { display: none; }
-  .hero { min-height: 680px; height: 100svh; }
-  .hero-inner { align-items: flex-end; padding-bottom: 68px; }
+  .hero { min-height: 540px; height: auto; }
+  .hero-grid { display: none; }
+  .hero-inner { height: 540px; align-items: center; padding: 78px 0 30px; }
   .hero-copy { width: 100%; padding-top: 0; }
-  .hero h1 { max-width: 560px; font-size: clamp(38px, 10vw, 43px); line-height: 1.02; text-wrap: balance; }
+  .hero h1 { max-width: 560px; font-size: clamp(38px, 10vw, 43px); line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
   .hero-lead { max-width: 470px; font-size: 14px; }
   .hero-scene { top: 8%; right: -28%; width: 118%; height: 58%; opacity: .5; }
   .hero-actions { flex-direction: column; max-width: 310px; }
   .button-ghost { min-width: 0; }
   .hero-readout { display: none; }
-  .philosophy { padding-top: 90px; padding-bottom: 90px; }
-  .section-heading h2 { font-size: 40px; line-height: 1.05; text-wrap: balance; }
-  .case-copy h2, .booking-copy h2 { line-height: 1.05; text-wrap: balance; }
+  .philosophy { padding-top: 56px; padding-bottom: 90px; }
+  .section-heading h2 { max-width: 560px; font-size: 40px; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+  .case-copy h2, .booking-copy h2 { max-width: 560px; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
   .philosophy-grid { grid-template-columns: 1fr; margin-top: 50px; }
   .manifesto, .manifesto + .manifesto { min-height: 220px; padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .manifesto:last-child { border-bottom: 0; }
