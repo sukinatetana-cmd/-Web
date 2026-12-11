@@ -321,15 +321,11 @@ export default function App() {
         <section className="case section" id="case" aria-labelledby="case-title">
           <article className="case-panel reveal">
             <div className="case-visual" aria-label="Сучасна мінімалістична візуалізація інтер’єру">
-              <div className="aura-interior" aria-hidden="true">
-                <div className="aura-room">
-                  <div className="aura-window"><span /></div>
-                  <div className="aura-wall-art" />
-                  <div className="aura-sofa"><i /><i /></div>
-                  <div className="aura-table"><span /><b /></div>
-                  <div className="aura-lamp"><i /><b /></div>
-                </div>
-              </div>
+              <img
+                className="aura-case-photo"
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85"
+                alt="Інтер’єр преміум-класу для Aura Luxury Cleaning"
+              />
               <span className="case-tag">Luxury Cleaning / 2026</span>
             </div>
             <div className="case-copy">
