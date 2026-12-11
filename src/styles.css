@@ -286,14 +286,15 @@ button, input, select { font: inherit; }
   .hero { min-height: 680px; height: 100svh; }
   .hero-inner { align-items: flex-end; padding-bottom: 68px; }
   .hero-copy { width: 100%; padding-top: 0; }
-  .hero h1 { max-width: 560px; font-size: 43px; }
+  .hero h1 { max-width: 560px; font-size: clamp(38px, 10vw, 43px); line-height: 1.02; text-wrap: balance; }
   .hero-lead { max-width: 470px; font-size: 14px; }
   .hero-scene { top: 8%; right: -28%; width: 118%; height: 58%; opacity: .5; }
   .hero-actions { flex-direction: column; max-width: 310px; }
   .button-ghost { min-width: 0; }
   .hero-readout { display: none; }
   .philosophy { padding-top: 90px; padding-bottom: 90px; }
-  .section-heading h2 { font-size: 40px; }
+  .section-heading h2 { font-size: 40px; line-height: 1.05; text-wrap: balance; }
+  .case-copy h2, .booking-copy h2 { line-height: 1.05; text-wrap: balance; }
   .philosophy-grid { grid-template-columns: 1fr; margin-top: 50px; }
   .manifesto, .manifesto + .manifesto { min-height: 220px; padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .manifesto:last-child { border-bottom: 0; }
@@ -308,13 +309,16 @@ button, input, select { font: inherit; }
   .case-copy { padding: 34px 24px; }
   .case-copy dl { grid-template-columns: 1fr; }
   .case-copy dl div { border-bottom: 1px solid var(--line); }
-  .budget { padding-bottom: 90px; }
+  .budget { padding-bottom: 40px; }
   .budget-panel { grid-template-columns: 1fr; }
   .budget-controls { border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 18px; }
   .choice-grid { grid-template-columns: 1fr; }
-  .budget-output { padding: 38px 18px; }
-  .booking { grid-template-columns: 1fr; gap: 54px; padding: 90px 0; }
-  .big-phone { font-size: 29px; }
+  .budget-output { padding: 24px 18px; }
+  .budget-output .score-ring { margin: 12px 0 18px; }
+  .budget-output .estimate { margin-bottom: 18px; }
+  .booking { grid-template-columns: 1fr; gap: 24px; padding: 56px 0 64px; }
+  .big-phone { width: 100%; gap: 12px; font-size: clamp(23px, 7.4vw, 29px); line-height: 1.05; white-space: nowrap; }
+  .big-phone span { flex: 0 0 auto; }
   .field-row { grid-template-columns: 1fr; }
   .contact-form { padding: 24px 18px; }
   .footer { min-height: 180px; grid-template-columns: 1fr; place-items: start; align-content: center; gap: 16px; padding: 24px 20px; }

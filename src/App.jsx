@@ -184,7 +184,7 @@ function BudgetConfigurator() {
     <section className="budget section" id="budget" aria-labelledby="budget-title">
       <div className="section-heading">
         <p className="eyebrow"><span>04</span> Архітектурний калькулятор</p>
-        <h2 id="budget-title">Сконструюйте контур проєкту</h2>
+        <h2 id="budget-title">Розрахуйте вартість і формат сайту</h2>
       </div>
       <div className="budget-panel">
         <div className="budget-controls">
