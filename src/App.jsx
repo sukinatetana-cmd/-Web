@@ -1,0 +1,354 @@
+import { useEffect, useRef, useState } from "react";
+
+const PHONE = "+380632805829";
+const PHONE_TEXT = "+380 63 280 58 29";
+const TELEGRAM = "https://t.me/+380632805829";
+const VIBER = "viber://chat?number=%2B380632805829";
+const AURA_URL = "https://aura.cx.ua";
+
+function HeroScene() {
+  const hostRef = useRef(null);
+
+  useEffect(() => {
+    let disposed = false;
+    let cleanup = () => {};
+
+    import("three").then((THREE) => {
+      if (disposed || !hostRef.current) return;
+      const host = hostRef.current;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.z = 6.2;
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+      host.appendChild(renderer.domElement);
+
+      const geometry = new THREE.IcosahedronGeometry(1.65, 4);
+      const material = new THREE.ShaderMaterial({
+        transparent: true,
+        wireframe: true,
+        uniforms: {
+          uTime: { value: 0 },
+          uMouse: { value: new THREE.Vector2(0, 0) },
+          uColor: { value: new THREE.Color("#45A29E") },
+        },
+        vertexShader: `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          varying vec3 vPosition;
+          float noise(vec3 p) {
+            return sin(p.x * 3.0 + uTime * 0.7) * sin(p.y * 3.4 - uTime * 0.5) * sin(p.z * 3.2 + uTime * 0.35);
+          }
+          void main() {
+            vec3 p = position;
+            p += normal * (noise(normal) * 0.11);
+            p.x += uMouse.x * 0.08 * (p.z + 1.65);
+            p.y += uMouse.y * 0.08 * (p.z + 1.65);
+            vPosition = p;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          varying vec3 vPosition;
+          void main() {
+            float edge = smoothstep(-1.8, 1.8, vPosition.z);
+            gl_FragColor = vec4(uColor, 0.32 + edge * 0.38);
+          }
+        `,
+      });
+      const sphere = new THREE.Mesh(geometry, material);
+      sphere.rotation.z = 0.15;
+      scene.add(sphere);
+
+      const pointsGeometry = new THREE.BufferGeometry();
+      const count = 460;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const radius = 2.4 + Math.random() * 1.7;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+        positions[i * 3 + 2] = radius * Math.cos(phi);
+      }
+      pointsGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const pointsMaterial = new THREE.PointsMaterial({ color: "#C9A96A", size: 0.018, transparent: true, opacity: 0.56 });
+      const points = new THREE.Points(pointsGeometry, pointsMaterial);
+      scene.add(points);
+
+      const resize = () => {
+        const { width, height } = host.getBoundingClientRect();
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      const observer = new ResizeObserver(resize);
+      observer.observe(host);
+      const onPointer = (event) => {
+        const rect = host.getBoundingClientRect();
+        material.uniforms.uMouse.value.set(
+          ((event.clientX - rect.left) / rect.width - 0.5) * 2,
+          -((event.clientY - rect.top) / rect.height - 0.5) * 2,
+        );
+      };
+      host.addEventListener("pointermove", onPointer);
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let frame = 0;
+      const clock = new THREE.Clock();
+      const animate = () => {
+        frame = requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+        material.uniforms.uTime.value = elapsed;
+        if (!reduceMotion) {
+          sphere.rotation.y = elapsed * 0.12;
+          points.rotation.y = -elapsed * 0.025;
+        }
+        renderer.render(scene, camera);
+      };
+      animate();
+
+      cleanup = () => {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        host.removeEventListener("pointermove", onPointer);
+        geometry.dispose();
+        material.dispose();
+        pointsGeometry.dispose();
+        pointsMaterial.dispose();
+        renderer.dispose();
+        renderer.domElement.remove();
+      };
+    });
+
+    return () => {
+      disposed = true;
+      cleanup();
+    };
+  }, []);
+
+  return <div className="hero-scene" ref={hostRef} aria-hidden="true" />;
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="header">
+      <a className="brand" href="#top" aria-label="Digital Asset Studio — на головну">
+        <span className="brand-mark">DA</span>
+        <span className="brand-name">Digital / Asset</span>
+      </a>
+      <button className="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span /><span />
+      </button>
+      <nav className={open ? "nav open" : "nav"} aria-label="Головна навігація">
+        <a href="#philosophy" onClick={() => setOpen(false)}>Філософія</a>
+        <a href="#capabilities" onClick={() => setOpen(false)}>Можливості</a>
+        <a href="#case" onClick={() => setOpen(false)}>Кейс</a>
+        <a href="#contact" onClick={() => setOpen(false)}>Контакт</a>
+      </nav>
+      <a className="header-cta" href={`tel:${PHONE}`}>{PHONE_TEXT}</a>
+    </header>
+  );
+}
+
+function TiltCard({ children, className = "" }) {
+  const ref = useRef(null);
+  const onMove = (event) => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    ref.current.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 7}deg) translateY(-4px)`;
+  };
+  const onLeave = () => { ref.current.style.transform = ""; };
+  return <article ref={ref} className={`tilt-card ${className}`} onMouseMove={onMove} onMouseLeave={onLeave}>{children}</article>;
+}
+
+function BudgetConfigurator() {
+  const [scope, setScope] = useState("corporate");
+  const [pages, setPages] = useState(6);
+  const [threeD, setThreeD] = useState(true);
+  const [motion, setMotion] = useState(true);
+  const [ai, setAi] = useState(false);
+  const complexity = (scope === "platform" ? 3 : scope === "commerce" ? 2 : 1)
+    + (pages >= 12 ? 2 : pages >= 7 ? 1 : 0)
+    + (threeD ? 1 : 0) + (motion ? 1 : 0) + (ai ? 1 : 0);
+  const index = Math.min(99, 38 + complexity * 7);
+  const estimate = scope === "platform" ? "$12k–$25k+" : scope === "commerce" ? "$8k–$15k" : "$5k–$9k";
+  const brief = encodeURIComponent(`Запит Digital Asset Studio:\nТип: ${scope}\nСторінок: ${pages}\n3D: ${threeD ? "так" : "ні"}\nАнімація: ${motion ? "так" : "ні"}\nAI: ${ai ? "так" : "ні"}\nСкладність: ${index}%`);
+
+  return (
+    <section className="budget section" id="budget" aria-labelledby="budget-title">
+      <div className="section-heading">
+        <p className="eyebrow"><span>04</span> Архітектурний калькулятор</p>
+        <h2 id="budget-title">Сконструюйте контур проєкту</h2>
+      </div>
+      <div className="budget-panel">
+        <div className="budget-controls">
+          <fieldset>
+            <legend>Тип цифрового активу</legend>
+            <div className="choice-grid">
+              {[["corporate", "Corporate"], ["commerce", "E-commerce"], ["platform", "Platform"]].map(([value, label]) => (
+                <button key={value} type="button" className={scope === value ? "choice active" : "choice"} onClick={() => setScope(value)}>{label}</button>
+              ))}
+            </div>
+          </fieldset>
+          <label className="range-label">
+            <span>Кількість ключових сторінок <strong>{pages}</strong></span>
+            <input type="range" min="3" max="18" value={pages} onChange={(event) => setPages(Number(event.target.value))} />
+          </label>
+          <fieldset>
+            <legend>Технічна складність</legend>
+            {[["3D / WebGL", threeD, setThreeD], ["Cinematic Motion", motion, setMotion], ["AI Assistant", ai, setAi]].map(([label, value, setter]) => (
+              <button key={label} type="button" className="toggle-row" aria-pressed={value} onClick={() => setter(!value)}>
+                <span>{label}</span><i className={value ? "toggle active" : "toggle"}><b /></i>
+              </button>
+            ))}
+          </fieldset>
+        </div>
+        <div className="budget-output" aria-live="polite">
+          <p>Архітектурна складність</p>
+          <div className="score-ring" style={{ "--score": `${index * 3.6}deg` }}>
+            <strong>{index}<small>%</small></strong>
+          </div>
+          <div className="estimate">
+            <span>Орієнтовний інвестиційний рівень</span>
+            <strong>{estimate}</strong>
+          </div>
+          <a className="button button-primary" href={`https://t.me/+380632805829?text=${brief}`} target="_blank" rel="noreferrer">
+            Надіслати конфігурацію <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactForm() {
+  const [status, setStatus] = useState("");
+  return (
+    <div className="contact-form" id="contact">
+      <form onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const message = encodeURIComponent(`Запит з сайту\nІм’я: ${data.get("name")}\nКонтакт: ${data.get("contact")}\nПроєкт: ${data.get("project")}`);
+        window.open(`https://t.me/+380632805829?text=${message}`, "_blank", "noopener,noreferrer");
+        setStatus("Бриф передано у Telegram.");
+      }}>
+        <div className="field-row">
+          <label><span>Ваше ім’я</span><input name="name" type="text" required placeholder="Ім’я" /></label>
+          <label><span>Контакт</span><input name="contact" type="text" required placeholder="Телефон або email" /></label>
+        </div>
+        <label><span>Тип проєкту</span>
+          <select name="project" defaultValue="Преміальний корпоративний сайт">
+            <option>Преміальний корпоративний сайт</option>
+            <option>3D / інтерактивний сайт</option>
+            <option>Високонавантажена платформа</option>
+            <option>AI / автоматизація</option>
+          </select>
+        </label>
+        <button className="button button-primary" type="submit">Запустити проєкт <span>↗</span></button>
+        <p className="form-status" role="status">{status}</p>
+      </form>
+    </div>
+  );
+}
+
+export default function App() {
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div id="top">
+      <Header />
+      <main>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-grid" />
+          <HeroScene />
+          <div className="hero-inner">
+            <div className="hero-copy reveal">
+              <p className="eyebrow"><span className="live-dot" /> Independent Digital Engineering / UA · Global</p>
+              <h1 id="hero-title">Ми не просто пишемо код. Ми створюємо <em>цифрові активи</em> вартістю $5,000+.</h1>
+              <p className="hero-lead">Premium web systems для брендів, які обирають технологічний ексклюзив, швидкість і вимірюваний вплив.</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#contact">Запустити проєкт <span>↗</span></a>
+                <a className="button button-ghost" href={`tel:${PHONE}`}>Подзвонити <span>{PHONE_TEXT}</span></a>
+              </div>
+              <div className="messengers">
+                <a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram ↗</a>
+                <a href={VIBER}>Viber ↗</a>
+              </div>
+            </div>
+            <div className="hero-readout"><span>System status</span><strong>OPERATIONAL</strong></div>
+          </div>
+        </section>
+
+        <section className="philosophy section" id="philosophy" aria-labelledby="philosophy-title">
+          <div className="section-heading reveal">
+            <p className="eyebrow"><span>01</span> Digital Philosophy</p>
+            <h2 id="philosophy-title">Дешевий сайт економить бюджет. Але знецінює вартість бренду.</h2>
+          </div>
+          <div className="philosophy-grid">
+            <article className="manifesto reveal"><span className="manifesto-index">01 / 03</span><h3>UX як інженерія впливу</h3><p>Кожна взаємодія має робити складне зрозумілим, а бажаний результат — неминучим.</p></article>
+            <article className="manifesto reveal"><span className="manifesto-index">02 / 03</span><h3>Швидкість як стандарт</h3><p>Архітектура, SSG/SSR, ледаче завантаження та оптимізація медіа закладають операційну перевагу.</p></article>
+            <article className="manifesto reveal"><span className="manifesto-index">03 / 03</span><h3>Візуальний капітал</h3><p>Преміум-система позиціонує бізнес вище цінової конкуренції та формує довіру до $5K+ сервісів.</p></article>
+          </div>
+        </section>
+
+        <section className="capabilities section" id="capabilities" aria-labelledby="capabilities-title">
+          <div className="section-heading reveal"><p className="eyebrow"><span>02</span> Core Capabilities</p><h2 id="capabilities-title">Можливості нового цифрового рівня</h2></div>
+          <div className="capability-grid">
+            <TiltCard className="reveal"><span className="card-number">01</span><div className="card-icon">◎</div><h3>Exclusive Corporate Systems</h3><p>Стратегію, UX-архітектуру та інтерфейси, що масштабуються разом із брендом.</p></TiltCard>
+            <TiltCard className="reveal"><span className="card-number">02</span><div className="card-icon">◫</div><h3>3D / WebGL Experiences</h3><p>Інтерактивні сцени, генеративні об’єкти та реалістичні digital-twin візуалізації.</p></TiltCard>
+            <TiltCard className="reveal"><span className="card-number">03</span><div className="card-icon">⌁</div><h3>High-load Web Platforms</h3><p>Next.js, React, чиста компонентна архітектура та ефективні інтеграції API.</p></TiltCard>
+            <TiltCard className="reveal"><span className="card-number">04</span><div className="card-icon">✦</div><h3>AI & Automation</h3><p>Бізнес-асистенти, CRM-сценарії та автоматизація ключових операційних процесів.</p></TiltCard>
+          </div>
+        </section>
+
+        <section className="case section" id="case" aria-labelledby="case-title">
+          <article className="case-panel reveal">
+            <div className="case-visual"><div className="orb orb-a" /><div className="orb orb-b" /><div className="case-wordmark">AURA</div><span className="case-tag">Luxury Cleaning / 2026</span></div>
+            <div className="case-copy">
+              <p className="eyebrow"><span>03</span> Featured Case / Aura Luxury</p>
+              <h2 id="case-title">Aura Luxury Cleaning</h2>
+              <p>Преміальний digital-інтерфейс для клінінг-сервісу, який перетворює операційну послугу на символ статусу. Стиль, ергономіка та конверсійна логіка для VIP-аудиторії.</p>
+              <dl><div><dt>Positioning</dt><dd>Luxury</dd></div><div><dt>Experience</dt><dd>Immersive</dd></div><div><dt>Audience</dt><dd>VIP / Global</dd></div></dl>
+              <a className="text-link" href={AURA_URL} target="_blank" rel="noreferrer">Відкрити live-проєкт <span>↗</span></a>
+            </div>
+          </article>
+        </section>
+
+        <BudgetConfigurator />
+
+        <section className="booking section" aria-labelledby="booking-title">
+          <div className="booking-copy reveal">
+            <p className="eyebrow"><span>05</span> Next-Gen Booking</p>
+            <h2 id="booking-title">Створимо цифровий актив, який конкурує на рівні бренду.</h2>
+            <p>Кременчук · Україна · Remote / Global</p>
+            <a className="big-phone" href={`tel:${PHONE}`}>{PHONE_TEXT}<span>↗</span></a>
+            <div className="messenger-row"><a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram</a><a href={VIBER}>Viber</a></div>
+          </div>
+          <ContactForm />
+        </section>
+      </main>
+      <footer className="footer">
+        <a className="brand" href="#top"><span className="brand-mark">DA</span><span className="brand-name">Digital / Asset</span></a>
+        <p>Premium digital systems / 2026</p>
+        <a href={`tel:${PHONE}`}>{PHONE_TEXT}</a>
+      </footer>
+    </div>
+  );
+}
