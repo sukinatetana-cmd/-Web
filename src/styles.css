@@ -190,12 +190,12 @@ button, input, select { font: inherit; }
 
 .case { padding-bottom: 140px; }
 .case-panel { min-height: 590px; display: grid; grid-template-columns: 58% 42%; border: 1px solid var(--line); background: var(--panel); }
-.case-visual { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 50%, #2A2D2F 0, #151719 44%, #0B0C10 76%); }
+.case-visual { position: relative; overflow: hidden; background: #0c0e0e; }
 .case-visual::before { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(201,169,106,.18); transform: rotate(-8deg) skew(-5deg); }
-.orb { position: absolute; border-radius: 50%; filter: blur(2px); }
-.orb-a { width: 250px; height: 250px; left: calc(50% - 125px); top: 130px; border: 1px solid rgba(201,169,106,.38); background: radial-gradient(circle at 34% 30%, rgba(201,169,106,.2), rgba(92,75,47,.14) 38%, rgba(15,16,18,.78) 72%); box-shadow: inset 30px 10px 60px rgba(201,169,106,.07), 0 0 48px rgba(201,169,106,.045); }
-.orb-b { width: 105px; height: 105px; right: 80px; bottom: 70px; background: radial-gradient(circle at 35% 30%, #9B875F, #4E432F 42%, #171719 70%); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-.case-wordmark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #F1EDE3; font-family: var(--display); font-size: clamp(70px, 9vw, 120px); letter-spacing: .12em; text-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.orb { position: absolute; border-radius: 50%; filter: none; }
+.orb-a { width: 250px; height: 250px; left: calc(50% - 125px); top: 130px; border: 1px solid rgba(201,169,106,.38); background: #1a1b1c; box-shadow: none; }
+.orb-b { width: 105px; height: 105px; right: 80px; bottom: 70px; background: #171719; box-shadow: none; }
+.case-wordmark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #F1EDE3; font-family: var(--display); font-size: clamp(70px, 9vw, 120px); letter-spacing: .12em; text-shadow: none; }
 .case-tag { position: absolute; left: 28px; bottom: 24px; color: var(--gold); font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
 .case-copy { display: flex; flex-direction: column; justify-content: center; padding: 56px; }
 .case-copy h2 { margin: 0 0 24px; font-family: var(--display); font-size: clamp(42px, 5vw, 64px); line-height: 1; letter-spacing: -.04em; }
@@ -228,7 +228,7 @@ button, input, select { font: inherit; }
 .toggle.active b { transform: translateX(16px); background: var(--cyan-bright); box-shadow: 0 0 10px rgba(69,162,158,.5); }
 .budget-output { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 38px; }
 .budget-output > p { color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
-.score-ring { --score: 210deg; width: 180px; height: 180px; display: grid; place-items: center; margin: 18px 0 28px; border-radius: 50%; background: radial-gradient(circle at center, var(--panel) 55%, transparent 56%), conic-gradient(var(--cyan) var(--score), rgba(69,162,158,.09) 0); box-shadow: 0 0 45px rgba(69,162,158,.08); }
+.score-ring { --score: 210deg; width: 180px; height: 180px; display: grid; place-items: center; margin: 18px 0 28px; border-radius: 50%; background: radial-gradient(circle at center, var(--panel) 55%, transparent 56%), conic-gradient(var(--cyan) var(--score), rgba(69,162,158,.09) 0); box-shadow: none; }
 .score-ring strong { font-family: var(--display); font-size: 48px; }
 .score-ring small { color: var(--cyan-bright); font-size: 14px; }
 .estimate { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
@@ -265,7 +265,7 @@ button, input, select { font: inherit; }
   .header-cta { display: none; }
   .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); background: transparent; }
   .menu-toggle span { width: 16px; height: 1px; background: var(--white); }
-  .nav { position: fixed; z-index: 40; inset: 78px 0 auto; display: none; flex-direction: column; gap: 0; background: rgba(11,12,16,.98); border-bottom: 1px solid var(--line); }
+  .nav { position: fixed; z-index: 40; inset: 78px 0 auto; display: none; flex-direction: column; gap: 0; background: #0c0e0e; border-bottom: 1px solid var(--line); }
   .nav.open { display: flex; }
   .nav a { padding: 20px; border-top: 1px solid var(--line); }
   .hero { min-height: 680px; height: 92svh; }
