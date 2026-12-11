@@ -138,7 +138,7 @@ function Header() {
     <header className="header">
       <a className="brand" href="#top" aria-label="Digital Asset Studio — на головну">
         <span className="brand-mark">DA</span>
-        <span className="brand-name">Digital / Asset</span>
+        <span className="brand-name"><span>Independent Digital Engineering</span><span>UA · Global</span></span>
       </a>
       <button className="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span /><span />
@@ -177,7 +177,7 @@ function BudgetConfigurator() {
     + (pages >= 12 ? 2 : pages >= 7 ? 1 : 0)
     + (threeD ? 1 : 0) + (motion ? 1 : 0) + (ai ? 1 : 0);
   const index = Math.min(99, 38 + complexity * 7);
-  const estimate = scope === "platform" ? "$12k–$25k+" : scope === "commerce" ? "$8k–$15k" : "$5k–$9k";
+  const estimate = scope === "platform" ? "$1,500–$4,000" : scope === "commerce" ? "$800–$2,500" : "$400–$1,500";
   const brief = encodeURIComponent(`Запит Digital Asset Studio:\nТип: ${scope}\nСторінок: ${pages}\n3D: ${threeD ? "так" : "ні"}\nАнімація: ${motion ? "так" : "ні"}\nAI: ${ai ? "так" : "ні"}\nСкладність: ${index}%`);
 
   return (
@@ -246,7 +246,7 @@ function ContactForm() {
           <select name="project" defaultValue="Преміальний корпоративний сайт">
             <option>Преміальний корпоративний сайт</option>
             <option>3D / інтерактивний сайт</option>
-            <option>Високонавантажена платформа</option>
+            <option>Інтерактивний вебсайт</option>
             <option>AI / автоматизація</option>
           </select>
         </label>
@@ -281,7 +281,7 @@ export default function App() {
           <div className="hero-inner">
             <div className="hero-copy reveal">
               <p className="eyebrow"><span className="live-dot" /> Independent Digital Engineering / UA · Global</p>
-              <h1 id="hero-title">Ми не просто пишемо код. Ми створюємо <em>цифрові активи</em> вартістю $5,000+.</h1>
+              <h1 id="hero-title">Ми не просто пишемо код. Ми створюємо <em>цифрові активи</em> від $400.</h1>
               <p className="hero-lead">Premium web systems для брендів, які обирають технологічний ексклюзив, швидкість і вимірюваний вплив.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Запустити проєкт <span>↗</span></a>
@@ -303,8 +303,8 @@ export default function App() {
           </div>
           <div className="philosophy-grid">
             <article className="manifesto reveal"><span className="manifesto-index">01 / 03</span><h3>UX як інженерія впливу</h3><p>Кожна взаємодія має робити складне зрозумілим, а бажаний результат — неминучим.</p></article>
-            <article className="manifesto reveal"><span className="manifesto-index">02 / 03</span><h3>Швидкість як стандарт</h3><p>Архітектура, SSG/SSR, ледаче завантаження та оптимізація медіа закладають операційну перевагу.</p></article>
-            <article className="manifesto reveal"><span className="manifesto-index">03 / 03</span><h3>Візуальний капітал</h3><p>Преміум-система позиціонує бізнес вище цінової конкуренції та формує довіру до $5K+ сервісів.</p></article>
+            <article className="manifesto reveal"><span className="manifesto-index">02 / 03</span><h3>Швидкість як стандарт</h3><p>Адаптивна верстка, відкладене завантаження та оптимізовані медіа забезпечують швидку роботу сайту на смартфонах.</p></article>
+            <article className="manifesto reveal"><span className="manifesto-index">03 / 03</span><h3>Візуальний капітал</h3><p>Преміум-подача допомагає бізнесу вирізнятися, формувати довіру та починати з проєктів від $400.</p></article>
           </div>
         </section>
 
@@ -313,7 +313,7 @@ export default function App() {
           <div className="capability-grid">
             <TiltCard className="reveal"><span className="card-number">01</span><div className="card-icon">◎</div><h3>Exclusive Corporate Systems</h3><p>Стратегію, UX-архітектуру та інтерфейси, що масштабуються разом із брендом.</p></TiltCard>
             <TiltCard className="reveal"><span className="card-number">02</span><div className="card-icon">◫</div><h3>3D / WebGL Experiences</h3><p>Інтерактивні сцени, генеративні об’єкти та реалістичні digital-twin візуалізації.</p></TiltCard>
-            <TiltCard className="reveal"><span className="card-number">03</span><div className="card-icon">⌁</div><h3>High-load Web Platforms</h3><p>Next.js, React, чиста компонентна архітектура та ефективні інтеграції API.</p></TiltCard>
+            <TiltCard className="reveal"><span className="card-number">03</span><div className="card-icon">⌁</div><h3>Презентаційні та корпоративні сайти</h3><p>Продумана структура сторінок, адаптив для смартфонів та інтеграція з месенджерами й заявками.</p></TiltCard>
             <TiltCard className="reveal"><span className="card-number">04</span><div className="card-icon">✦</div><h3>AI & Automation</h3><p>Бізнес-асистенти, CRM-сценарії та автоматизація ключових операційних процесів.</p></TiltCard>
           </div>
         </section>
@@ -326,7 +326,7 @@ export default function App() {
               <h2 id="case-title">Aura Luxury Cleaning</h2>
               <p>Преміальний digital-інтерфейс для клінінг-сервісу, який перетворює операційну послугу на символ статусу. Стиль, ергономіка та конверсійна логіка для VIP-аудиторії.</p>
               <dl><div><dt>Positioning</dt><dd>Luxury</dd></div><div><dt>Experience</dt><dd>Immersive</dd></div><div><dt>Audience</dt><dd>VIP / Global</dd></div></dl>
-              <a className="text-link" href={AURA_URL} target="_blank" rel="noreferrer">Відкрити live-проєкт <span>↗</span></a>
+              <a className="text-link" href={AURA_URL} target="_blank" rel="noopener noreferrer">Відкрити live-проєкт <span>↗</span></a>
             </div>
           </article>
         </section>
