@@ -228,8 +228,9 @@ button, input, select { font: inherit; }
 .toggle.active b { transform: translateX(16px); background: var(--cyan-bright); box-shadow: 0 0 10px rgba(69,162,158,.5); }
 .budget-output { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 38px; }
 .budget-output > p { color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
-.score-ring { --score: 210deg; width: 180px; height: 180px; display: grid; place-items: center; margin: 18px 0 28px; border-radius: 50%; background: radial-gradient(circle at center, var(--panel) 55%, transparent 56%), conic-gradient(var(--cyan) var(--score), rgba(69,162,158,.09) 0); box-shadow: none; }
-.score-ring strong { font-family: var(--display); font-size: 48px; }
+.score-ring { --score: 210deg; position: relative; width: 180px; height: 180px; display: grid; place-items: center; margin: 18px 0 28px; border-radius: 50%; background: conic-gradient(var(--cyan) var(--score), rgba(69,162,158,.09) 0); box-shadow: none; }
+.score-ring::before { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: var(--panel); }
+.score-ring strong { position: relative; z-index: 1; font-family: var(--display); font-size: 48px; }
 .score-ring small { color: var(--cyan-bright); font-size: 14px; }
 .estimate { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
 .estimate span { color: var(--muted); font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
@@ -265,7 +266,7 @@ button, input, select { font: inherit; }
   .header-cta { display: none; }
   .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); background: transparent; }
   .menu-toggle span { width: 16px; height: 1px; background: var(--white); }
-  .nav { position: fixed; z-index: 40; inset: 78px 0 auto; display: none; flex-direction: column; gap: 0; background: #0c0e0e; border-bottom: 1px solid var(--line); }
+  .nav { position: fixed; z-index: 40; inset: 78px 0 auto; display: none; flex-direction: column; gap: 0; background: var(--obsidian); opacity: 1; border-bottom: 1px solid var(--line); }
   .nav.open { display: flex; }
   .nav a { padding: 20px; border-top: 1px solid var(--line); }
   .hero { min-height: 680px; height: 92svh; }
