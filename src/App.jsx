@@ -233,17 +233,31 @@ function ContactForm() {
     <div className="contact-form" id="contact">
       <form onSubmit={(event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget);
-        const message = encodeURIComponent(`Запит з сайту\nІм’я: ${data.get("name")}\nКонтакт: ${data.get("contact")}\nПроєкт: ${data.get("project")}`);
-        window.open(`https://t.me/+380632805829?text=${message}`, "_blank", "noopener,noreferrer");
-        setStatus("Бриф передано у Telegram.");
+        const form = event.currentTarget;
+        setStatus("Надсилаємо заявку…");
+        fetch("https://formspree.io/f/mqpbqynk", {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`Form submission failed with status ${response.status}`);
+            }
+            form.reset();
+            setStatus("Дякуємо, заявку прийнято!");
+          })
+          .catch((error) => {
+            console.error("Could not submit project request:", error);
+            setStatus("Не вдалося надіслати заявку. Спробуйте ще раз.");
+          });
       }}>
         <div className="field-row">
           <label><span>Ваше ім’я</span><input name="name" type="text" required placeholder="Ім’я" /></label>
           <label><span>Контакт</span><input name="contact" type="text" required placeholder="Телефон або email" /></label>
         </div>
         <label><span>Тип проєкту</span>
-          <select name="project" defaultValue="Преміальний корпоративний сайт">
+          <select name="project_type" defaultValue="Преміальний корпоративний сайт">
             <option>Преміальний корпоративний сайт</option>
             <option>3D / інтерактивний сайт</option>
             <option>Інтерактивний вебсайт</option>
