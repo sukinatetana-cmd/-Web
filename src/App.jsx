@@ -178,7 +178,23 @@ function BudgetConfigurator() {
     + (threeD ? 1 : 0) + (motion ? 1 : 0) + (ai ? 1 : 0);
   const index = Math.min(99, 38 + complexity * 7);
   const estimate = scope === "platform" ? "$1,500–$4,000" : scope === "commerce" ? "$800–$2,500" : "$400–$1,500";
-  const brief = encodeURIComponent(`Запит Digital Asset Studio:\nТип: ${scope}\nСторінок: ${pages}\n3D: ${threeD ? "так" : "ні"}\nАнімація: ${motion ? "так" : "ні"}\nAI: ${ai ? "так" : "ні"}\nСкладність: ${index}%`);
+
+  const sendConfiguration = () => {
+    const activeFeatures = [
+      threeD ? "3D / WebGL" : null,
+      motion ? "Cinematic Motion" : null,
+      ai ? "AI Assistant" : null,
+    ].filter(Boolean);
+    const configuration = [
+      `Тип цифрового активу: ${scope}`,
+      `Кількість ключових сторінок: ${pages}`,
+      `Активні перемикачі: ${activeFeatures.length ? activeFeatures.join(", ") : "немає"}`,
+      `Архітектурна складність: ${index}%`,
+      `Орієнтовний інвестиційний рівень: ${estimate}`,
+    ].join("\n");
+    window.dispatchEvent(new CustomEvent("budgetConfiguration", { detail: configuration }));
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section className="budget section" id="budget" aria-labelledby="budget-title">
@@ -218,9 +234,9 @@ function BudgetConfigurator() {
             <span>Орієнтовний інвестиційний рівень</span>
             <strong>{estimate}</strong>
           </div>
-          <a className="button button-primary" href={`https://t.me/+380632805829?text=${brief}`} target="_blank" rel="noreferrer">
+          <button className="button button-primary" type="button" onClick={sendConfiguration}>
             Надіслати конфігурацію <span>↗</span>
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -229,6 +245,12 @@ function BudgetConfigurator() {
 
 function ContactForm() {
   const [status, setStatus] = useState("");
+  const [configuration, setConfiguration] = useState("");
+  useEffect(() => {
+    const updateConfiguration = (event) => setConfiguration(event.detail || "");
+    window.addEventListener("budgetConfiguration", updateConfiguration);
+    return () => window.removeEventListener("budgetConfiguration", updateConfiguration);
+  }, []);
   return (
     <div className="contact-form" id="contact">
       <form onSubmit={(event) => {
@@ -252,6 +274,7 @@ function ContactForm() {
             setStatus("Не вдалося надіслати заявку. Спробуйте ще раз.");
           });
       }}>
+        <input type="hidden" name="configuration" value={configuration} />
         <div className="field-row">
           <label><span>Ваше ім’я</span><input name="name" type="text" required placeholder="Ім’я" /></label>
           <label><span>Контакт</span><input name="contact" type="text" required placeholder="Телефон або email" /></label>
