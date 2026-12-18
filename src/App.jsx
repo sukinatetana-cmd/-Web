@@ -388,7 +388,7 @@ export default function App() {
             <div className="case-visual" aria-label="Сучасна мінімалістична візуалізація інтер’єру">
               <img
                 className="aura-case-photo"
-                src="/aura-luxury-cleaning.webp"
+                src={`${import.meta.env.BASE_URL}aura-luxury-cleaning.webp`}
                 alt="Інтер’єр преміум-класу для Aura Luxury Cleaning"
                 loading="lazy"
                 decoding="async"
