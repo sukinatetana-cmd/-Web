@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const PHONE = "+380632805829";
 const PHONE_TEXT = "+380 63 280 58 29";
-const TELEGRAM = "https://t.me/+380632805829";
+const TELEGRAM = "https://t.me/aura504";
 const VIBER = "viber://chat?number=%2B380632805829";
 const AURA_URL = "https://aura.cx.ua";
 
@@ -325,7 +325,7 @@ export default function App() {
                 <a className="button button-ghost" href={`tel:${PHONE}`}>Подзвонити <span>{PHONE_TEXT}</span></a>
               </div>
               <div className="messengers">
-                <a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram ↗</a>
+                <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
                 <a href={VIBER}>Viber ↗</a>
               </div>
             </div>
@@ -383,7 +383,7 @@ export default function App() {
             <h2 id="booking-title">Створимо цифровий актив, який конкурує на рівні бренду.</h2>
             <p>Кременчук · Україна · Remote / Global</p>
             <a className="big-phone" href={`tel:${PHONE}`}>{PHONE_TEXT}<span>↗</span></a>
-            <div className="messenger-row"><a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram</a><a href={VIBER}>Viber</a></div>
+            <div className="messenger-row"><a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a><a href={VIBER}>Viber</a></div>
           </div>
           <ContactForm />
         </section>
