@@ -14,6 +14,7 @@ function HeroScene() {
     let cleanup = () => {};
     let firstFrameId;
     let secondFrameId;
+    let idleFrameId;
     let idleCallbackId;
     let fallbackTimeoutId;
 
@@ -144,7 +145,9 @@ function HeroScene() {
 
     const startWhenIdle = () => {
       if (typeof window.requestIdleCallback === "function") {
-        idleCallbackId = window.requestIdleCallback(loadScene);
+        idleCallbackId = window.requestIdleCallback(() => {
+          idleFrameId = window.requestAnimationFrame(loadScene);
+        });
       } else {
         fallbackTimeoutId = window.setTimeout(loadScene, 0);
       }
@@ -157,6 +160,7 @@ function HeroScene() {
       disposed = true;
       window.cancelAnimationFrame(firstFrameId);
       if (secondFrameId !== undefined) window.cancelAnimationFrame(secondFrameId);
+      if (idleFrameId !== undefined) window.cancelAnimationFrame(idleFrameId);
       if (idleCallbackId !== undefined) window.cancelIdleCallback(idleCallbackId);
       if (fallbackTimeoutId !== undefined) window.clearTimeout(fallbackTimeoutId);
       cleanup();
