@@ -12,8 +12,10 @@ function HeroScene() {
   useEffect(() => {
     let disposed = false;
     let cleanup = () => {};
+    let idleCallbackId;
+    let fallbackTimeoutId;
 
-    import("three").then((THREE) => {
+    const loadScene = () => import("three").then((THREE) => {
       if (disposed || !hostRef.current) return;
       const host = hostRef.current;
       const scene = new THREE.Scene();
@@ -138,8 +140,21 @@ function HeroScene() {
       };
     });
 
+    const scheduleScene = () => {
+      if ("requestIdleCallback" in window) {
+        idleCallbackId = window.requestIdleCallback(loadScene, { timeout: 1500 });
+      } else {
+        fallbackTimeoutId = window.setTimeout(loadScene, 1000);
+      }
+    };
+    if (document.readyState === "complete") scheduleScene();
+    else window.addEventListener("load", scheduleScene, { once: true });
+
     return () => {
       disposed = true;
+      window.removeEventListener("load", scheduleScene);
+      if (idleCallbackId !== undefined) window.cancelIdleCallback(idleCallbackId);
+      if (fallbackTimeoutId !== undefined) window.clearTimeout(fallbackTimeoutId);
       cleanup();
     };
   }, []);
@@ -351,6 +366,8 @@ export default function App() {
                 className="aura-case-photo"
                 src="/aura-luxury-cleaning.jpeg"
                 alt="Інтер’єр преміум-класу для Aura Luxury Cleaning"
+                loading="lazy"
+                decoding="async"
               />
               <span className="case-tag">Luxury Cleaning / 2026</span>
             </div>
