@@ -14,6 +14,7 @@ function HeroScene() {
     let cleanup = () => {};
     let idleCallbackId;
     let fallbackTimeoutId;
+    const interactionEvents = ["pointerdown", "touchstart", "keydown", "scroll"];
 
     const loadScene = () => import("three").then((THREE) => {
       if (disposed || !hostRef.current) return;
@@ -140,19 +141,21 @@ function HeroScene() {
       };
     });
 
-    const scheduleScene = () => {
+    const onFirstInteraction = () => {
+      interactionEvents.forEach((event) => window.removeEventListener(event, onFirstInteraction));
       if ("requestIdleCallback" in window) {
-        idleCallbackId = window.requestIdleCallback(loadScene, { timeout: 1500 });
+        idleCallbackId = window.requestIdleCallback(loadScene);
       } else {
         fallbackTimeoutId = window.setTimeout(loadScene, 1000);
       }
     };
-    if (document.readyState === "complete") scheduleScene();
-    else window.addEventListener("load", scheduleScene, { once: true });
+    interactionEvents.forEach((event) => {
+      window.addEventListener(event, onFirstInteraction, { once: true, passive: true });
+    });
 
     return () => {
       disposed = true;
-      window.removeEventListener("load", scheduleScene);
+      interactionEvents.forEach((event) => window.removeEventListener(event, onFirstInteraction));
       if (idleCallbackId !== undefined) window.cancelIdleCallback(idleCallbackId);
       if (fallbackTimeoutId !== undefined) window.clearTimeout(fallbackTimeoutId);
       cleanup();
