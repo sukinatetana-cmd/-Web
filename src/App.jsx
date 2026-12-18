@@ -360,7 +360,7 @@ export default function App() {
             <div className="case-visual" aria-label="Сучасна мінімалістична візуалізація інтер’єру">
               <img
                 className="aura-case-photo"
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85"
+                src="/aura-luxury-cleaning.jpeg"
                 alt="Інтер’єр преміум-класу для Aura Luxury Cleaning"
               />
               <span className="case-tag">Luxury Cleaning / 2026</span>
