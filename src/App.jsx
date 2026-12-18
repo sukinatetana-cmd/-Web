@@ -18,7 +18,17 @@ function HeroScene() {
     let idleCallbackId;
     let fallbackTimeoutId;
 
-    const loadScene = () => import("three").then((THREE) => {
+    const yieldToMainThread = () => new Promise((resolve) => {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(resolve, { timeout: 250 });
+      } else {
+        window.requestAnimationFrame(() => resolve());
+      }
+    });
+
+    const loadScene = async () => {
+      const THREE = await import("three");
+      await yieldToMainThread();
       if (disposed || !hostRef.current) return;
       const host = hostRef.current;
       const scene = new THREE.Scene();
@@ -27,6 +37,8 @@ function HeroScene() {
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
       host.appendChild(renderer.domElement);
+      await yieldToMainThread();
+      if (disposed || !hostRef.current) return;
 
       const geometry = new THREE.IcosahedronGeometry(1.65, 4);
       const material = new THREE.ShaderMaterial({
@@ -65,6 +77,8 @@ function HeroScene() {
       const sphere = new THREE.Mesh(geometry, material);
       sphere.rotation.z = 0.15;
       scene.add(sphere);
+      await yieldToMainThread();
+      if (disposed || !hostRef.current) return;
 
       const pointsGeometry = new THREE.BufferGeometry();
       const count = 460;
@@ -81,6 +95,8 @@ function HeroScene() {
       const pointsMaterial = new THREE.PointsMaterial({ color: "#C9A96A", size: 0.018, transparent: true, opacity: 0.56 });
       const points = new THREE.Points(pointsGeometry, pointsMaterial);
       scene.add(points);
+      await yieldToMainThread();
+      if (disposed || !hostRef.current) return;
 
       const resize = () => {
         const { width, height } = host.getBoundingClientRect();
@@ -141,15 +157,15 @@ function HeroScene() {
         renderer.dispose();
         renderer.domElement.remove();
       };
-    });
+    };
 
     const startWhenIdle = () => {
       if (typeof window.requestIdleCallback === "function") {
         idleCallbackId = window.requestIdleCallback(() => {
           idleFrameId = window.requestAnimationFrame(loadScene);
-        });
+        }, { timeout: 3000 });
       } else {
-        fallbackTimeoutId = window.setTimeout(loadScene, 0);
+        fallbackTimeoutId = window.setTimeout(loadScene, 1200);
       }
     };
     firstFrameId = window.requestAnimationFrame(() => {
@@ -372,10 +388,12 @@ export default function App() {
             <div className="case-visual" aria-label="Сучасна мінімалістична візуалізація інтер’єру">
               <img
                 className="aura-case-photo"
-                src="/aura-luxury-cleaning.jpeg"
+                src="/aura-luxury-cleaning.webp"
                 alt="Інтер’єр преміум-класу для Aura Luxury Cleaning"
                 loading="lazy"
                 decoding="async"
+                width="512"
+                height="512"
               />
               <span className="case-tag">Luxury Cleaning / 2026</span>
             </div>
