@@ -171,22 +171,25 @@ button, input, select { font: inherit; }
 .manifesto p { max-width: 310px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 
 .capabilities { padding-bottom: 140px; }
-.capability-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 62px; }
+.capability-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 62px; }
 .tilt-card {
   position: relative;
-  min-height: 380px;
-  padding: 24px;
+  min-height: 108px;
+  display: grid;
+  grid-template-columns: 72px minmax(220px, 32%) 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, rgba(25,28,34,.92), rgba(13,14,18,.92));
+  background: var(--panel);
   transition: none;
   transform-style: flat;
   will-change: auto;
 }
-.tilt-card:hover { border-color: rgba(69,162,158,.55); background: linear-gradient(145deg, rgba(27,44,43,.85), rgba(13,14,18,.92)); }
+.tilt-card:hover { border-color: rgba(69,162,158,.55); background: var(--panel); }
 .card-number { color: var(--muted); font-family: var(--mono); font-size: 9px; }
-.card-icon { height: 170px; display: grid; place-items: center; color: var(--cyan-bright); font-family: var(--mono); font-size: 58px; text-shadow: 0 0 30px rgba(69,162,158,.22); }
-.tilt-card h3 { margin: 0 0 12px; font-family: var(--display); font-size: 20px; }
-.tilt-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.tilt-card h3 { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.15; }
+.tilt-card p { max-width: 580px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 
 .case { padding-bottom: 140px; }
 .case-panel { min-height: 590px; display: grid; grid-template-columns: 58% 42%; border: 1px solid var(--line); background: var(--panel); }
@@ -293,7 +296,7 @@ button, input, select { font: inherit; }
   .hero-scene { right: -18%; width: 75%; opacity: .78; }
   .hero h1 { font-size: clamp(43px, 8vw, 68px); }
   .section-heading { grid-template-columns: 1fr; gap: 16px; }
-  .capability-grid { grid-template-columns: repeat(2, 1fr); }
+  .capability-grid { grid-template-columns: 1fr; }
   .case-panel { grid-template-columns: 1fr; }
   .case-visual { min-height: 440px; }
   .budget-panel { grid-template-columns: 58% 42%; }
@@ -321,8 +324,8 @@ button, input, select { font: inherit; }
   .manifesto h3 { margin-top: 54px; }
   .capabilities { padding-bottom: 90px; }
   .capability-grid { grid-template-columns: 1fr; }
-  .tilt-card { min-height: 300px; }
-  .card-icon { height: 120px; }
+  .tilt-card { min-height: 112px; grid-template-columns: 44px 1fr; align-items: start; gap: 10px 14px; padding: 18px 16px; }
+  .tilt-card p { grid-column: 2; }
   .case { padding-bottom: 90px; }
   .case-visual { min-height: 360px; }
   .case-wordmark { font-size: 58px; }
