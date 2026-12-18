@@ -337,10 +337,10 @@ export default function App() {
         <section className="capabilities section" id="capabilities" aria-labelledby="capabilities-title">
           <div className="section-heading reveal"><p className="eyebrow"><span>02</span> Core Capabilities</p><h2 id="capabilities-title">Можливості нового цифрового рівня</h2></div>
           <div className="capability-grid">
-            <article className="capability-row"><span className="card-number">01</span><h3>Exclusive Corporate Systems</h3></article>
-            <article className="capability-row"><span className="card-number">02</span><h3>3D / WebGL Experiences</h3></article>
-            <article className="capability-row"><span className="card-number">03</span><h3>Презентаційні та корпоративні сайти</h3></article>
-            <article className="capability-row"><span className="card-number">04</span><h3>AI & Automation</h3></article>
+            <article className="capability-row"><span className="card-number">01</span><div className="capability-copy"><h3>Exclusive Corporate Systems</h3><p>Стратегію, UX-архітектуру та інтерфейси, що масштабуються разом із брендом.</p></div></article>
+            <article className="capability-row"><span className="card-number">02</span><div className="capability-copy"><h3>3D / WebGL Experiences</h3><p>Інтерактивні сцени, генеративні об’єкти та реалістичні digital-twin візуалізації.</p></div></article>
+            <article className="capability-row"><span className="card-number">03</span><div className="capability-copy"><h3>Презентаційні та корпоративні сайти</h3><p>Продумана структура сторінок, адаптив для смартфонів та інтеграція з месенджерами й заявками.</p></div></article>
+            <article className="capability-row"><span className="card-number">04</span><div className="capability-copy"><h3>AI & Automation</h3><p>Бізнес-асистенти, CRM-сценарії та автоматизація ключових операційних процесів.</p></div></article>
           </div>
         </section>
 
