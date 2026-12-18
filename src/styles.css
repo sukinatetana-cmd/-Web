@@ -279,6 +279,7 @@ button, input, select { font: inherit; }
 @media (pointer: coarse) {
   .capability-grid .tilt-card { will-change: auto; transform-style: flat; transition: none; }
 }
+.capability-grid .tilt-card:nth-child(-n + 2) { will-change: auto; transform-style: flat; transition: none; }
 
 @media (max-width: 980px) {
   .section, .hero-inner { width: min(100% - 40px, 1180px); }

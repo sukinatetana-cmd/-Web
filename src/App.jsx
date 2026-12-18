@@ -97,22 +97,37 @@ function HeroScene() {
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let frame = 0;
-      const clock = new THREE.Clock();
-      const animate = () => {
+      let elapsed = 0;
+      let previousTime = 0;
+      let visible = false;
+      const animate = (time) => {
         frame = requestAnimationFrame(animate);
-        const elapsed = clock.getElapsedTime();
+        if (previousTime) elapsed += (time - previousTime) / 1000;
+        previousTime = time;
         material.uniforms.uTime.value = elapsed;
-        if (!reduceMotion) {
-          sphere.rotation.y = elapsed * 0.12;
-          points.rotation.y = -elapsed * 0.025;
-        }
+        sphere.rotation.y = elapsed * 0.12;
+        points.rotation.y = -elapsed * 0.025;
         renderer.render(scene, camera);
       };
-      animate();
+      const visibilityObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !visible) {
+          visible = true;
+          if (!reduceMotion) frame = requestAnimationFrame(animate);
+          else renderer.render(scene, camera);
+        } else if (!entry.isIntersecting && visible) {
+          visible = false;
+          cancelAnimationFrame(frame);
+          frame = 0;
+          previousTime = 0;
+        }
+      });
+      visibilityObserver.observe(host);
+      renderer.render(scene, camera);
 
       cleanup = () => {
         cancelAnimationFrame(frame);
         observer.disconnect();
+        visibilityObserver.disconnect();
         host.removeEventListener("pointermove", onPointer);
         geometry.dispose();
         material.dispose();
@@ -154,7 +169,7 @@ function Header() {
   );
 }
 
-function TiltCard({ children, className = "" }) {
+function TiltCard({ children, className = "", interactive = true }) {
   const ref = useRef(null);
   const onMove = (event) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
@@ -164,7 +179,7 @@ function TiltCard({ children, className = "" }) {
     ref.current.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 7}deg) translateY(-4px)`;
   };
   const onLeave = () => { ref.current.style.transform = ""; };
-  return <article ref={ref} className={`tilt-card ${className}`} onMouseMove={onMove} onMouseLeave={onLeave}>{children}</article>;
+  return <article ref={ref} className={`tilt-card ${className}`} onMouseMove={interactive ? onMove : undefined} onMouseLeave={interactive ? onLeave : undefined}>{children}</article>;
 }
 
 function BudgetConfigurator() {
@@ -348,8 +363,8 @@ export default function App() {
         <section className="capabilities section" id="capabilities" aria-labelledby="capabilities-title">
           <div className="section-heading reveal"><p className="eyebrow"><span>02</span> Core Capabilities</p><h2 id="capabilities-title">Можливості нового цифрового рівня</h2></div>
           <div className="capability-grid">
-            <TiltCard className="reveal"><span className="card-number">01</span><div className="card-icon">◎</div><h3>Exclusive Corporate Systems</h3><p>Стратегію, UX-архітектуру та інтерфейси, що масштабуються разом із брендом.</p></TiltCard>
-            <TiltCard className="reveal"><span className="card-number">02</span><div className="card-icon">◫</div><h3>3D / WebGL Experiences</h3><p>Інтерактивні сцени, генеративні об’єкти та реалістичні digital-twin візуалізації.</p></TiltCard>
+            <TiltCard interactive={false}><span className="card-number">01</span><div className="card-icon">◎</div><h3>Exclusive Corporate Systems</h3><p>Стратегію, UX-архітектуру та інтерфейси, що масштабуються разом із брендом.</p></TiltCard>
+            <TiltCard interactive={false}><span className="card-number">02</span><div className="card-icon">◫</div><h3>3D / WebGL Experiences</h3><p>Інтерактивні сцени, генеративні об’єкти та реалістичні digital-twin візуалізації.</p></TiltCard>
             <TiltCard className="reveal"><span className="card-number">03</span><div className="card-icon">⌁</div><h3>Презентаційні та корпоративні сайти</h3><p>Продумана структура сторінок, адаптив для смартфонів та інтеграція з месенджерами й заявками.</p></TiltCard>
             <TiltCard className="reveal"><span className="card-number">04</span><div className="card-icon">✦</div><h3>AI & Automation</h3><p>Бізнес-асистенти, CRM-сценарії та автоматизація ключових операційних процесів.</p></TiltCard>
           </div>
