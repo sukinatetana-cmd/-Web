@@ -169,17 +169,8 @@ function Header() {
   );
 }
 
-function TiltCard({ children, className = "", interactive = true }) {
-  const ref = useRef(null);
-  const onMove = (event) => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    ref.current.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 7}deg) translateY(-4px)`;
-  };
-  const onLeave = () => { ref.current.style.transform = ""; };
-  return <article ref={ref} className={`tilt-card ${className}`} onMouseMove={interactive ? onMove : undefined} onMouseLeave={interactive ? onLeave : undefined}>{children}</article>;
+function TiltCard({ children, className = "" }) {
+  return <article className={`tilt-card ${className}`}>{children}</article>;
 }
 
 function BudgetConfigurator() {
@@ -208,7 +199,7 @@ function BudgetConfigurator() {
       `Орієнтовний інвестиційний рівень: ${estimate}`,
     ].join("\n");
     window.dispatchEvent(new CustomEvent("budgetConfiguration", { detail: configuration }));
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("contact")?.scrollIntoView({ behavior: "auto", block: "start" });
   };
 
   return (
@@ -310,19 +301,6 @@ function ContactForm() {
 }
 
 export default function App() {
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div id="top">
       <Header />
@@ -341,7 +319,7 @@ export default function App() {
               </div>
               <div className="messengers">
                 <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-                <a href={VIBER}>Viber ↗</a>
+                <a href={VIBER} target="_blank" rel="noopener noreferrer">Viber ↗</a>
               </div>
             </div>
             <div className="hero-readout"><span>System status</span><strong>OPERATIONAL</strong></div>
@@ -363,8 +341,8 @@ export default function App() {
         <section className="capabilities section" id="capabilities" aria-labelledby="capabilities-title">
           <div className="section-heading reveal"><p className="eyebrow"><span>02</span> Core Capabilities</p><h2 id="capabilities-title">Можливості нового цифрового рівня</h2></div>
           <div className="capability-grid">
-            <TiltCard interactive={false}><span className="card-number">01</span><div className="card-icon">◎</div><h3>Exclusive Corporate Systems</h3><p>Стратегію, UX-архітектуру та інтерфейси, що масштабуються разом із брендом.</p></TiltCard>
-            <TiltCard interactive={false}><span className="card-number">02</span><div className="card-icon">◫</div><h3>3D / WebGL Experiences</h3><p>Інтерактивні сцени, генеративні об’єкти та реалістичні digital-twin візуалізації.</p></TiltCard>
+            <TiltCard><span className="card-number">01</span><div className="card-icon">◎</div><h3>Exclusive Corporate Systems</h3><p>Стратегію, UX-архітектуру та інтерфейси, що масштабуються разом із брендом.</p></TiltCard>
+            <TiltCard><span className="card-number">02</span><div className="card-icon">◫</div><h3>3D / WebGL Experiences</h3><p>Інтерактивні сцени, генеративні об’єкти та реалістичні digital-twin візуалізації.</p></TiltCard>
             <TiltCard className="reveal"><span className="card-number">03</span><div className="card-icon">⌁</div><h3>Презентаційні та корпоративні сайти</h3><p>Продумана структура сторінок, адаптив для смартфонів та інтеграція з месенджерами й заявками.</p></TiltCard>
             <TiltCard className="reveal"><span className="card-number">04</span><div className="card-icon">✦</div><h3>AI & Automation</h3><p>Бізнес-асистенти, CRM-сценарії та автоматизація ключових операційних процесів.</p></TiltCard>
           </div>
@@ -398,7 +376,7 @@ export default function App() {
             <h2 id="booking-title">Створимо цифровий актив, який конкурує на рівні бренду.</h2>
             <p>Кременчук · Україна · Remote / Global</p>
             <a className="big-phone" href={`tel:${PHONE}`}>{PHONE_TEXT}<span>↗</span></a>
-            <div className="messenger-row"><a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a><a href={VIBER}>Viber</a></div>
+            <div className="messenger-row"><a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a><a href={VIBER} target="_blank" rel="noopener noreferrer">Viber</a></div>
           </div>
           <ContactForm />
         </section>
