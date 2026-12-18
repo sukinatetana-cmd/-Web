@@ -12,9 +12,10 @@ function HeroScene() {
   useEffect(() => {
     let disposed = false;
     let cleanup = () => {};
+    let firstFrameId;
+    let secondFrameId;
     let idleCallbackId;
     let fallbackTimeoutId;
-    const interactionEvents = ["pointerdown", "touchstart", "keydown", "scroll"];
 
     const loadScene = () => import("three").then((THREE) => {
       if (disposed || !hostRef.current) return;
@@ -141,21 +142,21 @@ function HeroScene() {
       };
     });
 
-    const onFirstInteraction = () => {
-      interactionEvents.forEach((event) => window.removeEventListener(event, onFirstInteraction));
-      if ("requestIdleCallback" in window) {
+    const startWhenIdle = () => {
+      if (typeof window.requestIdleCallback === "function") {
         idleCallbackId = window.requestIdleCallback(loadScene);
       } else {
-        fallbackTimeoutId = window.setTimeout(loadScene, 1000);
+        fallbackTimeoutId = window.setTimeout(loadScene, 0);
       }
     };
-    interactionEvents.forEach((event) => {
-      window.addEventListener(event, onFirstInteraction, { once: true, passive: true });
+    firstFrameId = window.requestAnimationFrame(() => {
+      secondFrameId = window.requestAnimationFrame(startWhenIdle);
     });
 
     return () => {
       disposed = true;
-      interactionEvents.forEach((event) => window.removeEventListener(event, onFirstInteraction));
+      window.cancelAnimationFrame(firstFrameId);
+      if (secondFrameId !== undefined) window.cancelAnimationFrame(secondFrameId);
       if (idleCallbackId !== undefined) window.cancelIdleCallback(idleCallbackId);
       if (fallbackTimeoutId !== undefined) window.clearTimeout(fallbackTimeoutId);
       cleanup();
