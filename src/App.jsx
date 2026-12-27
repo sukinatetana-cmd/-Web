@@ -347,7 +347,7 @@ export default function App() {
           <div className="hero-inner">
             <div className="hero-copy reveal">
               <p className="eyebrow"><span className="live-dot" /> Independent Digital Engineering / UA · Global</p>
-              <h1 id="hero-title">Ми не просто пишемо код. Ми створюємо <em>цифрові активи</em> від $100.</h1>
+              <h1 id="hero-title">Ми не просто пишемо код. Ми створюємо цифрові активи від $100.</h1>
               <p className="hero-lead">Premium web systems для брендів, які обирають технологічний ексклюзив, швидкість і вимірюваний вплив.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Запустити проєкт <span>↗</span></a>
