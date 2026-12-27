@@ -92,14 +92,14 @@ button, input, select { font: inherit; }
   position: absolute;
   inset: 0;
   opacity: .25;
-  animation: hero-grid-intro 700ms ease-out both;
+  animation: hero-grid-drift 14s ease-in-out infinite alternate;
   background-image: linear-gradient(rgba(69,162,158,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(69,162,158,.12) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: linear-gradient(to right, transparent 12%, black 55%, transparent 100%);
 }
-@keyframes hero-grid-intro {
-  from { opacity: 0; transform: translate3d(0, 8px, 0); }
-  to { opacity: .25; transform: translate3d(0, 0, 0); }
+@keyframes hero-grid-drift {
+  from { opacity: .18; transform: translate3d(0, 0, 0); }
+  to { opacity: .32; transform: translate3d(-36px, -36px, 0); }
 }
 .hero-grid::after {
   content: "";
@@ -343,4 +343,5 @@ button, input, select { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .hero-grid { animation: none; }
 }
