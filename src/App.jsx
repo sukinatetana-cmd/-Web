@@ -200,6 +200,7 @@ function Header() {
       <nav className={open ? "nav open" : "nav"} aria-label="Головна навігація">
         <a href="#philosophy" onClick={() => setOpen(false)}>Філософія</a>
         <a href="#capabilities" onClick={() => setOpen(false)}>Можливості</a>
+        <a href="#industries" onClick={() => setOpen(false)}>Напрями</a>
         <a href="#case" onClick={() => setOpen(false)}>Кейс</a>
         <a href="#contact" onClick={() => setOpen(false)}>Контакт</a>
       </nav>
@@ -240,7 +241,7 @@ function BudgetConfigurator() {
   return (
     <section className="budget section" id="budget" aria-labelledby="budget-title">
       <div className="section-heading">
-        <p className="eyebrow"><span>04</span> Архітектурний калькулятор</p>
+        <p className="eyebrow"><span>05</span> Архітектурний калькулятор</p>
         <h2 id="budget-title">Розрахуйте вартість і формат сайту</h2>
       </div>
       <div className="budget-panel">
@@ -383,6 +384,22 @@ export default function App() {
           </div>
         </section>
 
+        <section className="industries section" id="industries" aria-labelledby="industries-title">
+          <div className="section-heading reveal">
+            <p className="eyebrow"><span>03</span> Websites for every business</p>
+            <h2 id="industries-title">Розробка сайтів для бізнесу по всій Україні</h2>
+          </div>
+          <p className="industries-intro reveal">Створюємо сайти під задачі бізнесу: презентувати послуги, показати роботи, приймати звернення чи продавати онлайн. Працюємо з компаніями та фахівцями з усіх регіонів України.</p>
+          <div className="capability-grid industries-grid">
+            <article className="capability-row"><span className="card-number">01</span><div className="capability-copy"><h3>Сайти для салонів краси</h3><p>Послуги, майстри, ціни, галерея робіт, контакти й форма для онлайн-запису.</p></div></article>
+            <article className="capability-row"><span className="card-number">02</span><div className="capability-copy"><h3>Сайти для кафе та ресторанів</h3><p>Меню, години роботи, локація, актуальні пропозиції та зручні способи зв’язку.</p></div></article>
+            <article className="capability-row"><span className="card-number">03</span><div className="capability-copy"><h3>Сайти для готелів</h3><p>Номери, послуги, фото, контакти й форма запиту щодо бронювання.</p></div></article>
+            <article className="capability-row"><span className="card-number">04</span><div className="capability-copy"><h3>Сайти для магазинів та інтернет-магазини</h3><p>Каталог товарів, категорії, картки товарів і сценарій замовлення під потреби бізнесу.</p></div></article>
+            <article className="capability-row"><span className="card-number">05</span><div className="capability-copy"><h3>Сайти-портфоліо</h3><p>Роботи, послуги, кейси й контакти для спеціалістів, творчих команд і особистих брендів.</p></div></article>
+            <article className="capability-row"><span className="card-number">06</span><div className="capability-copy"><h3>Сайти для клінік та медичних центрів</h3><p>Напрями, фахівці, графік, контакти та форма запиту на консультацію.</p></div></article>
+          </div>
+        </section>
+
         <section className="case section" id="case" aria-labelledby="case-title">
           <article className="case-panel reveal">
             <div className="case-visual" aria-label="Сучасна мінімалістична візуалізація інтер’єру">
@@ -398,7 +415,7 @@ export default function App() {
               <span className="case-tag">Luxury Cleaning / 2026</span>
             </div>
             <div className="case-copy">
-              <p className="eyebrow"><span>03</span> Featured Case / Aura Luxury</p>
+              <p className="eyebrow"><span>04</span> Featured Case / Aura Luxury</p>
               <h2 id="case-title">Aura Luxury Cleaning</h2>
               <p>Преміальний digital-інтерфейс для клінінг-сервісу, який перетворює операційну послугу на символ статусу. Стиль, ергономіка та конверсійна логіка для VIP-аудиторії.</p>
               <dl><div><dt>Positioning</dt><dd>Luxury</dd></div><div><dt>Experience</dt><dd>Immersive</dd></div><div><dt>Audience</dt><dd>VIP / Global</dd></div></dl>
@@ -411,7 +428,7 @@ export default function App() {
 
         <section className="booking section" aria-labelledby="booking-title">
           <div className="booking-copy reveal">
-            <p className="eyebrow"><span>05</span> Next-Gen Booking</p>
+            <p className="eyebrow"><span>06</span> Next-Gen Booking</p>
             <h2 id="booking-title">Створимо цифровий актив, який конкурує на рівні бренду.</h2>
             <p>Кременчук · Україна · Remote / Global</p>
             <a className="big-phone" href={`tel:${PHONE}`}>{PHONE_TEXT}<span>↗</span></a>
