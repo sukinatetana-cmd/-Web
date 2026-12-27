@@ -218,7 +218,7 @@ function BudgetConfigurator() {
     + (pages >= 12 ? 2 : pages >= 7 ? 1 : 0)
     + (threeD ? 1 : 0) + (motion ? 1 : 0) + (ai ? 1 : 0);
   const index = Math.min(99, 38 + complexity * 7);
-  const estimate = scope === "platform" ? "$1,500–$4,000" : scope === "commerce" ? "$800–$2,500" : "$400–$1,500";
+  const estimate = scope === "platform" ? "$100–$4,000" : scope === "commerce" ? "$100–$2,500" : "$100–$1,500";
 
   const sendConfiguration = () => {
     const activeFeatures = [
@@ -346,7 +346,7 @@ export default function App() {
           <div className="hero-inner">
             <div className="hero-copy reveal">
               <p className="eyebrow"><span className="live-dot" /> Independent Digital Engineering / UA · Global</p>
-              <h1 id="hero-title">Ми не просто пишемо код. Ми створюємо <em>цифрові активи</em> від $400.</h1>
+              <h1 id="hero-title">Ми не просто пишемо код. Ми створюємо <em>цифрові активи</em> від $100.</h1>
               <p className="hero-lead">Premium web systems для брендів, які обирають технологічний ексклюзив, швидкість і вимірюваний вплив.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Запустити проєкт <span>↗</span></a>
@@ -369,7 +369,7 @@ export default function App() {
           <div className="philosophy-grid">
             <article className="manifesto reveal"><span className="manifesto-index">01 / 03</span><h3>UX як інженерія впливу</h3><p>Кожна взаємодія має робити складне зрозумілим, а бажаний результат — неминучим.</p></article>
             <article className="manifesto reveal"><span className="manifesto-index">02 / 03</span><h3>Швидкість як стандарт</h3><p>Адаптивна верстка, відкладене завантаження та оптимізовані медіа забезпечують швидку роботу сайту на смартфонах.</p></article>
-            <article className="manifesto reveal"><span className="manifesto-index">03 / 03</span><h3>Візуальний капітал</h3><p>Преміум-подача допомагає бізнесу вирізнятися, формувати довіру та починати з проєктів від $400.</p></article>
+            <article className="manifesto reveal"><span className="manifesto-index">03 / 03</span><h3>Візуальний капітал</h3><p>Преміум-подача допомагає бізнесу вирізнятися, формувати довіру та починати з проєктів від $100.</p></article>
           </div>
         </section>
 

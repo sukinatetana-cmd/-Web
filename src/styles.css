@@ -92,9 +92,14 @@ button, input, select { font: inherit; }
   position: absolute;
   inset: 0;
   opacity: .25;
+  animation: hero-grid-intro 700ms ease-out both;
   background-image: linear-gradient(rgba(69,162,158,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(69,162,158,.12) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: linear-gradient(to right, transparent 12%, black 55%, transparent 100%);
+}
+@keyframes hero-grid-intro {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: .25; transform: translate3d(0, 0, 0); }
 }
 .hero-grid::after {
   content: "";
