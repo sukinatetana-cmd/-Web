@@ -10,11 +10,6 @@ function HeroScene() {
   const hostRef = useRef(null);
 
   useEffect(() => {
-    const reducedData = window.navigator.connection?.saveData;
-    const smallScreen = window.matchMedia("(max-width: 680px)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (smallScreen || reducedData || reducedMotion) return;
-
     let disposed = false;
     let cleanup = () => {};
     let firstFrameId;
